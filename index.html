@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium cascading dropdown UI with dependent country, state and city selectors.">
+<title>Cascading Dropdown UI Upgrade V2</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>CASCADING DROPDOWN<br>UI UPGRADE V2</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo basic-demo">
+    <h2>BASIC CASCADING DROPDOWN</h2>
+    <div class="basic-card">
+      <label class="field">
+        <span>Country</span>
+        <select id="basic-country"><option value="">Select country</option></select>
+      </label>
+      <label class="field">
+        <span>State</span>
+        <select id="basic-state" disabled><option value="">Select state</option></select>
+      </label>
+      <label class="field">
+        <span>City</span>
+        <select id="basic-city" disabled><option value="">Select city</option></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="demo premium-demo">
+    <h2>PREMIUM CASCADING DROPDOWN</h2>
+    <div class="premium-card">
+      <label class="premium-field">
+        <span class="field-icon">◎</span>
+        <span class="select-wrap"><small>Country</small><select id="premium-country"><option value="">Select country</option></select></span>
+        <span class="chevron">⌄</span>
+      </label>
+      <label class="premium-field">
+        <span class="field-icon">⌖</span>
+        <span class="select-wrap"><small>State</small><select id="premium-state" disabled><option value="">Select state</option></select></span>
+        <span class="chevron">⌄</span>
+      </label>
+      <label class="premium-field">
+        <span class="field-icon">⌂</span>
+        <span class="select-wrap"><small>City</small><select id="premium-city" disabled><option value="">Select city</option></select></span>
+        <span class="chevron">⌄</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="code-preview" aria-label="HTML and JavaScript code preview">
+    <div class="code-window">
+      <div class="window-bar"><i></i><i></i><i></i><span>HTML</span></div>
+      <pre><code>&lt;label class="field"&gt;
+  &lt;span&gt;Country&lt;/span&gt;
+  &lt;select id="country"&gt;
+    &lt;option value=""&gt;Select country&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;
+&lt;label class="field"&gt;
+  &lt;span&gt;State&lt;/span&gt;
+  &lt;select id="state" disabled&gt;
+    &lt;option value=""&gt;Select state&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;
+&lt;label class="field"&gt;
+  &lt;span&gt;City&lt;/span&gt;
+  &lt;select id="city" disabled&gt;
+    &lt;option value=""&gt;Select city&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;</code></pre>
+    </div>
+    <div class="code-window">
+      <div class="window-bar"><i></i><i></i><i></i><span>CSS</span></div>
+      <pre><code>.premium-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e0e5f0;
+  border-radius: 12px;
+  background: #f8faff;
+  box-shadow: 0 3px 8px #253b6410;
+}
+.premium-field select {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+.premium-field:focus-within {
+  border-color: #6b8ff2;
+  box-shadow: 0 0 0 3px #6b8ff21c;
+}</code></pre>
+    </div>
+    <div class="code-window">
+      <div class="window-bar"><i></i><i></i><i></i><span>JavaScript</span></div>
+      <pre><code>country.addEventListener("change", () =&gt; {
+  state.innerHTML = "";
+  city.innerHTML = "";
+  state.disabled = !country.value;
+  city.disabled = true;
+  if (!country.value) return;
+  addOptions(state, locations[country.value]);
+});
+state.addEventListener("change", () =&gt; {
+  city.innerHTML = "";
+  city.disabled = !state.value;
+  if (!state.value) return;
+  addOptions(city, locations[state.value]);
+});</code></pre>
+    </div>
+    <div class="code-window">
+      <div class="window-bar"><i></i><i></i><i></i><span>JavaScript</span></div>
+      <pre><code>const locations = {
+  India: {
+    Maharashtra: ["Mumbai", "Pune"],
+    Karnataka: ["Bengaluru", "Mysuru"],
+    Gujarat: ["Ahmedabad", "Surat"]
+  },
+  USA: {
+    California: ["Los Angeles", "San Diego"],
+    Texas: ["Houston", "Austin"]
+  }
+};</code></pre>
+    </div>
+  </section>
+  <p class="hint">SELECT A COUNTRY, THEN STATE, THEN CITY</p>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
